@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="billG" x1="0" x2="1">
+      <stop offset="0" stop-color="#a7f3d0"/>
+      <stop offset="1" stop-color="#74d3ff"/>
+    </linearGradient>
+  </defs>
+  <g class="bills" fill="url(#billG)" stroke="#00324a" stroke-width="0.6">
+    <rect x="10" y="20" width="60" height="28" rx="4" />
+    <rect x="40" y="60" width="60" height="28" rx="4" />
+    <rect x="110" y="30" width="60" height="28" rx="4" />
+    <g font-family="Poppins, Roboto, sans-serif" font-size="10" fill="#022f3b">
+      <text x="40" y="36" text-anchor="middle">$</text>
+      <text x="70" y="74" text-anchor="middle">$</text>
+      <text x="140" y="46" text-anchor="middle">$</text>
+    </g>
+  </g>
+  <style>
+    .bills { transform-origin: center; }
+    /* SMIL-like animation fallback via CSS */
+    @keyframes floatBills {
+      0% { transform: translateY(0) rotate(-2deg) }
+      50% { transform: translateY(-8px) rotate(2deg) }
+      100% { transform: translateY(0) rotate(-2deg) }
+    }
+    svg .bills { animation: floatBills 4s ease-in-out infinite; }
+  </style>
+</svg>

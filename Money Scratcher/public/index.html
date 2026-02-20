@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Money Gotcher — Financial Crime Intelligence</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    
+  </head>
+  <body>
+    <div id="canvas-root">
+
+      <header class="topbar site-header">
+        <div class="topbar-inner container">
+          <div class="brand">
+            <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3ad1ff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient>
+                <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#ffb84d"/></linearGradient>
+                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <!-- bills stack -->
+              <g transform="translate(6,18)">
+                <rect x="6" y="10" width="34" height="18" rx="2" fill="#07304a" stroke="rgba(255,255,255,0.03)"/>
+                <rect x="2" y="4" width="34" height="18" rx="2" fill="url(#g2)" opacity="0.12"/>
+                <rect x="10" y="16" width="34" height="18" rx="2" fill="#06263a" opacity="0.08"/>
+                <text x="22" y="22" text-anchor="middle" fill="#fff" font-size="10" font-family="Arial" opacity="0.95">$</text>
+              </g>
+              <!-- magnifier -->
+              <g transform="translate(18,10)">
+                <circle cx="20" cy="24" r="12" fill="rgba(0,0,0,0.06)" stroke="url(#g1)" stroke-width="1.6" filter="url(#softGlow)" />
+                <path d="M30 34 L40 44" stroke="#0b0f18" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="20" cy="24" r="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.04)"/>
+              </g>
+            </svg>
+            <div class="brand-info"><span class="brand-title">Money Gotcher</span><span class="brand-sub">Graph-based financial crime intelligence</span></div>
+          </div>
+          <nav class="topnav"><a href="#visual">Visualization</a><a href="#features">How it works</a><a href="#docs">Docs</a></nav>
+          <div class="top-actions"><a class="btn ghost" href="#upload">Analyze</a></div>
+        </div>
+      </header>
+
+      <main class="container main">
+        <section class="hero">
+          <div class="hero-left">
+            <h1 class="hero-title" id="heroAnim">Money Gotcher</h1>
+            <p class="hero-lead">Cinematic graph intelligence for money muling and financial crime. Upload CSVs, detect rings, and investigate with confidence.</p>
+            <div class="hero-ctas"><a class="btn primary" href="#upload">Upload & Analyze</a><a class="btn link" href="#features">Learn more</a></div>
+          </div>
+
+          <aside class="upload-card" id="upload">
+            <div class="upload-top"><strong>Upload CSV</strong><span class="muted">transaction_id,sender_id,receiver_id,amount,timestamp</span></div>
+            <form id="uploadForm" class="upload-form">
+              <label class="file-picker">
+                <input id="file" name="file" type="file" accept=".csv" required />
+                <span class="file-cta">Choose CSV</span>
+              </label>
+              <label class="exclude-field">Exclude accounts
+                <input id="exclude" type="text" placeholder="PAYROLL_001,MERCHANT_X" />
+                <div id="excludeChips" class="chips"></div>
+              </label>
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Analyze</button>
+                <div id="spinner" class="spinner" aria-hidden="true"></div>
+              </div>
+            </form>
+            <div id="status" class="status">Ready to analyze</div>
+          </aside>
+        </section>
+
+        <section id="metrics" class="metrics">
+          <div class="metrics-grid">
+            <div class="metric ring" id="mAccuracy"><svg class="ring-svg" viewBox="0 0 36 36"><path class="ring-bg" d="M18 2a16 16 0 1 0 0 32"/><path id="ringAccuracy" class="ring-fg" d="M18 2a16 16 0 1 0 0 32"/></svg><div class="m-label">Accuracy</div><div class="m-value" id="accuracy">—</div></div>
+            <div class="metric ring" id="mPrecision"><svg class="ring-svg" viewBox="0 0 36 36"><path class="ring-bg" d="M18 2a16 16 0 1 0 0 32"/><path id="ringPrecision" class="ring-fg" d="M18 2a16 16 0 1 0 0 32"/></svg><div class="m-label">Precision</div><div class="m-value" id="precision">—</div></div>
+            <div class="metric ring" id="mRecall"><svg class="ring-svg" viewBox="0 0 36 36"><path class="ring-bg" d="M18 2a16 16 0 1 0 0 32"/><path id="ringRecall" class="ring-fg" d="M18 2a16 16 0 1 0 0 32"/></svg><div class="m-label">Recall</div><div class="m-value" id="recall">—</div></div>
+            <div class="metric" id="mTime"><div class="m-icon">⏱</div><div class="m-label">Processing</div><div class="m-value" id="procTime">—</div></div>
+            <div class="metric" id="mTotal"><div class="m-icon">👥</div><div class="m-label">Total</div><div class="m-value" id="totalAccounts">—</div></div>
+            <div class="metric" id="mSusp"><div class="m-icon">⚠️</div><div class="m-label">Suspicious</div><div class="m-value" id="suspiciousAccounts">—</div></div>
+            <div class="metric" id="mRings"><div class="m-icon">🔗</div><div class="m-label">Fraud Rings</div><div class="m-value" id="fraudRings">—</div></div>
+          </div>
+        </section>
+
+        <section id="visual" class="visual">
+          <div class="cy-wrap">
+            <div class="visual-head"><h3>Interactive Graph</h3><div class="visual-controls"><a id="downloadJson" class="btn ghost">Download JSON</a></div></div>
+            <div id="cy" class="cy"></div>
+          </div>
+          <aside class="panel">
+            <h4>Fraud Rings</h4>
+            <div class="table-wrap"><table id="ringsTable"><thead><tr><th>Ring</th><th>Type</th><th>Members</th><th>Risk</th></tr></thead><tbody></tbody></table></div>
+            <div id="detailsPanel" class="details-panel"><h5>Account details</h5><div id="detailsBody">Select a node</div></div>
+          </aside>
+        </section>
+
+        <section id="features" class="features"><h3>How it works</h3><div class="features-grid"><div class="f">Cycle detection</div><div class="f">Smurfing</div><div class="f">Layered shells</div></div></section>
+      </main>
+
+      <footer class="footer">© Money Gotcher — RIFT 2026</footer>
+    </div>
+
+    <script src="/app.js"></script>
+    <script>
+      // hero intro
+      gsap.from('#heroAnim',{y:18,opacity:0,duration:0.9,ease:'power3.out',stagger:0.02});
+    </script>
+  </body>
+</html>

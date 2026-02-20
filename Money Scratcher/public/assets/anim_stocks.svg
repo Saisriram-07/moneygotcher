@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="strokeG" x1="0" x2="1">
+      <stop offset="0" stop-color="#74d3ff"/>
+      <stop offset="1" stop-color="#0ea5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="none" />
+  <polyline id="line" fill="none" stroke="url(#strokeG)" stroke-width="3" points="10,100 40,80 70,90 100,60 130,70 160,50 190,70 220,40 250,60 280,30" stroke-linecap="round" stroke-linejoin="round" />
+  <style>
+    #line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 4s linear infinite; }
+    @keyframes draw { 0% { stroke-dashoffset: 600 } 50% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: -600 } }
+  </style>
+</svg>
